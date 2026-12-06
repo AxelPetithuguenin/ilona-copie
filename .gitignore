@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+
+# Réglages locaux de Claude Code (peuvent contenir des permissions propres au poste)
+.claude/settings.local.json
+
+# Éditeurs
+*.swp
+*~
+
+# Références graphiques (créations de tiers, ne pas republier)
+media/inspiration/
+
+# Originaux et visuels non utilisés par la page — gardés sur le disque,
+# hors dépôt : Netlify n'a pas à les servir.
+media/maboiteaphotos-*
+media/cabinet.png
+media/burreau.jpg
+media/domaine-*.jpg
+media/logo avocate.pdf

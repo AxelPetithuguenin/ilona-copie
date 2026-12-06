@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-avocat",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 4321 --bind 127.0.0.1 --directory /private/tmp/claude-501/-Users-axel-Documents-site/f8b0edc9-ac76-4826-98f6-495018f93c9c/scratchpad/preview"
+      ],
+      "port": 4321
+    }
+  ]
+}
