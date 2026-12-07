@@ -117,7 +117,7 @@ $envoye = @mail(
 );
 
 if ($envoye) {
-    repondre(true, 'Merci, votre message est parti. Je vous réponds sous 48 heures ouvrées.');
+    repondre(true, 'Merci, votre message est parti. Je vous recontacte dès que possible.');
 } else {
     repondre(false,
         'L’envoi a échoué. Vous pouvez me joindre directement à ' . DESTINATAIRE

@@ -254,7 +254,7 @@
           form.reset();
           afficher(
             r.donnees.message ||
-            'Merci, votre message est parti. Je vous réponds sous 48 heures ouvrées.',
+            'Merci, votre message est parti. Je vous recontacte dès que possible.',
             'ok'
           );
         })
@@ -276,7 +276,7 @@
   if (conf) {
     var q = new URLSearchParams(window.location.search).get('envoi');
     if (q === 'ok') {
-      conf.textContent = 'Merci, votre message est parti. Je vous réponds sous 48 heures ouvrées.';
+      conf.textContent = 'Merci, votre message est parti. Je vous recontacte dès que possible.';
       conf.setAttribute('data-etat', 'ok');
       conf.hidden = false;
     } else if (q === 'erreur') {
