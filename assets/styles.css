@@ -117,6 +117,8 @@ button{ font:inherit; }
 /* Jonctions claire→claire du parcours (sable ↔ ivoire, 1,08:1) :
    un filet marque explicitement le changement de chapitre. */
 .sect--ivoire + .apropos,
+.apropos + .sect--ivoire,
+.sect--ivoire + .sect--sable,
 .hero--mur + .sect--ivoire{ border-top:1px solid var(--sable-2); }
 .sect--sable { background:var(--sable);  color:var(--encre); }
 .sect--gris  { background:var(--gris);   color:var(--clair-2); }
@@ -442,7 +444,9 @@ img.est-vide + .depot,
   position:relative; z-index:1;
   display:grid;
   grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
-  min-height:clamp(560px, 88svh, 920px);
+  /* L'accueil remplit tout l'écran, en-tête compris, quelle que soit sa hauteur. */
+  min-height:max(560px, calc(100vh - var(--ent-h)));
+  min-height:max(560px, calc(100svh - var(--ent-h)));
 }
 
 .hero__txt{
@@ -489,7 +493,7 @@ img.est-vide + .depot,
 /* Photographie fondue dans le socle — jamais étirée */
 .hero__fig{
   position:relative; margin:0;
-  min-height:clamp(380px, 50svh, 920px);
+  min-height:clamp(380px, 50svh, 1400px);
   overflow:hidden;          /* retient la photo décalée par la parallaxe */
 }
 .hero__fig img{
@@ -583,6 +587,8 @@ img.est-vide + .depot,
 .dom__phare-tete{
   display:flex; align-items:flex-start; gap:clamp(1rem,2.5vw,2rem);
   padding-bottom:clamp(1.5rem,3vw,2.25rem);
+  /* Réserve la place de la balance, posée en haut à droite du panneau. */
+  padding-right:calc(clamp(52px,6vw,78px) + 1.5rem);
   border-bottom:1px solid rgba(var(--filet-rgb),.3);
 }
 .dom__phare-corps{
@@ -709,6 +715,8 @@ img.est-vide + .depot,
   letter-spacing:-.01em;
 }
 .etapes__d{ margin:0; max-width:var(--lisible); color:var(--clair-2); }
+/* Une seule étape : pas de numéro, le texte prend toute la ligne. */
+.etapes__e--seul{ grid-template-columns:minmax(0,1fr); }
 .etapes__d strong{ font-weight:500; color:var(--clair); }
 
 .aides{
@@ -738,6 +746,50 @@ img.est-vide + .depot,
 }
 .aides__d{ margin:0; font-size:.96em; color:var(--clair-2); }
 .aides__d strong{ font-weight:500; color:var(--clair); }
+
+/* ── Honoraires : la convention en grand à gauche, les deux prises
+   en charge empilées à droite. Panneaux gris clair sur le socle gris. ── */
+.hono{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-rows:auto auto;
+  gap:clamp(1.25rem,2.4vw,2rem);
+}
+.hono__c{
+  --bronze-t:#D4B094;        /* 4,7:1 sur #474540 */
+  position:relative;
+  padding:clamp(1.75rem,3vw,2.5rem);
+  padding-right:calc(clamp(1.75rem,3vw,2.5rem) + 52px);
+  background:var(--gris-clair);
+  border-top:2px solid var(--bronze);
+}
+.hono__c--phare{
+  grid-row:1 / 3;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(2.25rem,4vw,3.5rem);
+  padding-right:clamp(2.25rem,4vw,3.5rem);
+  border-top:0; border-left:2px solid var(--bronze);
+}
+.hono__ico{
+  position:absolute; top:clamp(1.5rem,2.6vw,2.2rem); right:clamp(1.5rem,2.6vw,2.2rem);
+  width:40px;
+}
+.hono__c--phare .hono__ico{
+  position:static; width:clamp(52px,5vw,68px);
+  margin-bottom:clamp(1.5rem,3vw,2.25rem);
+}
+.hono__ico svg{
+  display:block; width:100%; height:auto;
+  fill:none; stroke:var(--bronze);
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+}
+.hono__t{
+  margin:0 0 1rem;
+  font:400 clamp(1.25rem,1rem + .8vw,1.6rem)/1.2 var(--titre);
+  color:var(--clair);
+}
+.hono__c--phare .hono__t{ font-size:clamp(1.6rem,1.1rem + 1.4vw,2.2rem); margin-bottom:1.25rem; }
+.hono__c--phare .aides__d{ font-size:1em; }
 
 /* ═══════════════════════════ À PROPOS ═══════════════════════════ */
 .apropos{
@@ -926,7 +978,8 @@ img.est-vide + .depot,
   color:var(--clair-2);
 }
 
-.coord{ margin:0; border-top:1px solid rgba(201,162,135,.25); }
+/* Le chapeau sous « Contact » a été retiré : la liste garde l'espace qu'il ménageait. */
+.coord{ margin:clamp(2rem,4vw,2.75rem) 0 0; border-top:1px solid rgba(201,162,135,.25); }
 .coord__r{
   display:grid;
   grid-template-columns:minmax(90px,.55fr) minmax(0,1fr);
@@ -1118,6 +1171,13 @@ img.est-vide + .depot,
 .pied__adr a:hover{ background-size:100% 1px; color:var(--bronze-t); }
 
 .pied__legal{ margin:0 0 .9rem; }
+.pied__legal a{
+  color:var(--clair-2); text-decoration:none;
+  background:linear-gradient(var(--bronze-t),var(--bronze-t)) left bottom / 100% 1px no-repeat;
+  padding-bottom:2px;
+  transition:color .3s var(--ease);
+}
+.pied__legal a:hover{ color:var(--bronze-t); }
 .pied__cnb{ margin:0; font-size:.8rem; line-height:1.7; }
 
 .pied__bas{
@@ -1311,7 +1371,9 @@ img.est-vide + .depot,
   .dom__phare .dom__sceau{
     position:static; width:46px; margin-bottom:1.25rem; opacity:.7;
   }
-  .dom__phare-tete{ flex-direction:column; gap:.75rem; }
+  .dom__phare-tete{ flex-direction:column; gap:.75rem; padding-right:0; }
+  .hono{ grid-template-columns:minmax(0,1fr); }
+  .hono__c--phare{ grid-row:auto; border-left:0; border-top:2px solid var(--bronze); }
   .dom__c .dom__sceau{ position:static; margin-bottom:1rem; }
 
   .etapes__e{ grid-template-columns:1fr; gap:.75rem; }
@@ -1337,3 +1399,82 @@ img.est-vide + .depot,
   .dom__phare{ padding:1.5rem 1.25rem; }
   .cit{ padding-left:1rem; }
 }
+
+
+/* ═══════════════════ PAGES LÉGALES ═══════════════════
+   Mentions légales et politique de confidentialité : une colonne de
+   lecture sur ivoire, un en-tête simple qui ramène à l'accueil. */
+.doc-page{ background:var(--ivoire); color:var(--encre); }
+.doc-ent{
+  border-bottom:1px solid var(--sable-2);
+  background:var(--ivoire);
+}
+.doc-ent__in{
+  display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+  min-height:var(--ent-h);
+}
+.doc-ent__marque{
+  display:flex; align-items:center; gap:.85rem;
+  text-decoration:none; color:var(--encre);
+}
+.doc-ent__marque img{ width:26px; height:auto; }
+.doc-ent__marque > span{ display:flex; flex-direction:column; }
+.doc-ent__nom{ font:400 1.1rem/1.15 var(--titre); }
+.doc-ent__role{
+  margin-top:.2rem;
+  font:500 .6rem/1.3 var(--texte); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--bronze-d);
+}
+.doc-ent__retour{
+  margin-top:0;
+  color:var(--encre); font-size:.72rem;
+  background-image:linear-gradient(var(--bronze-d),var(--bronze-d));
+}
+.doc-ent__retour:hover{ color:var(--bronze-d); }
+
+.doc{ padding-block:clamp(3.5rem,8vw,6.5rem); }
+.doc__in{ max-width:820px; }
+.doc__tete{
+  margin-bottom:clamp(2.5rem,5vw,3.75rem);
+  padding-bottom:clamp(1.75rem,3.5vw,2.5rem);
+  border-bottom:1px solid var(--sable-2);
+}
+.doc__h1{
+  margin:0;
+  font:400 clamp(2.2rem,1.4rem + 2.8vw,3.4rem)/1.06 var(--titre);
+  letter-spacing:-.015em;
+}
+.doc__chapo{ margin:1.25rem 0 0; max-width:60ch; color:var(--encre-2); }
+
+.doc__s{ padding-block:clamp(1.5rem,3vw,2.1rem); border-bottom:1px solid var(--sable-2); }
+.doc__s:last-child{ border-bottom:0; }
+.doc__h2{
+  margin:0 0 1.1rem;
+  font:400 clamp(1.3rem,1rem + .9vw,1.65rem)/1.2 var(--titre);
+}
+.doc__s p{ margin:0 0 1rem; max-width:68ch; color:var(--encre-2); }
+.doc__s p:last-child{ margin-bottom:0; }
+.doc__s a{ color:var(--encre); text-decoration-color:var(--bronze); text-underline-offset:3px; }
+.doc__s a:hover{ color:var(--bronze-d); }
+.doc__bloc{ padding-left:1.1rem; border-left:2px solid var(--bronze); line-height:1.75; }
+.doc__ul{ margin:0 0 1rem; padding-left:1.2rem; color:var(--encre-2); }
+.doc__ul li{ margin-bottom:.35rem; }
+.doc__ul li::marker{ color:var(--bronze-d); }
+.doc__dl{ margin:0 0 1rem; }
+.doc__dl > div{
+  display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1rem;
+  padding-block:.7rem;
+  border-top:1px solid rgba(var(--filet-rgb),.28);
+}
+.doc__dl > div:first-child{ border-top:0; padding-top:0; }
+.doc__dl dt{
+  font:500 .68rem/1.6 var(--texte); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--encre-3); padding-top:.2rem;
+}
+.doc__dl dd{ margin:0; color:var(--encre); }
+@media (max-width:600px){
+  .doc-ent__role{ display:none; }
+  .doc__dl > div{ grid-template-columns:minmax(0,1fr); gap:.2rem; }
+}
+.doc__bloc + .doc__dl{ margin-top:1.75rem; }
+.doc__maj{ margin:clamp(2rem,4vw,3rem) 0 0; font-size:.82rem; color:var(--encre-3); }

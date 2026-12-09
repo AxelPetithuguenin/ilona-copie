@@ -71,16 +71,12 @@ if (!empty($_POST['site_web'] ?? '')) {
 $nom       = ligneSure((string)($_POST['nom'] ?? ''));
 $courriel  = ligneSure((string)($_POST['email'] ?? ''));
 $telephone = ligneSure((string)($_POST['telephone'] ?? ''));
-$objet     = ligneSure((string)($_POST['objet'] ?? ''));
 $message   = trim((string)($_POST['message'] ?? ''));
-$rgpd      = !empty($_POST['rgpd'] ?? '');
 
 $erreurs = [];
 if (longueur($nom) < 2)                                   $erreurs[] = 'le nom';
 if (!filter_var($courriel, FILTER_VALIDATE_EMAIL))         $erreurs[] = 'le courriel';
-if ($objet === '')                                         $erreurs[] = 'l’objet de la demande';
 if (longueur($message) < 10)                              $erreurs[] = 'le message';
-if (!$rgpd)                                                $erreurs[] = 'votre accord pour être recontacté';
 
 if ($erreurs) {
     repondre(false, 'Merci de renseigner ' . implode(', ', $erreurs) . '.', 422);
@@ -92,8 +88,7 @@ $corps = "Nouveau message depuis le site\n"
        . str_repeat('─', 46) . "\n\n"
        . "Nom       : {$nom}\n"
        . "Courriel  : {$courriel}\n"
-       . "Téléphone : " . ($telephone !== '' ? $telephone : '—') . "\n"
-       . "Objet     : {$objet}\n\n"
+       . "Téléphone : " . ($telephone !== '' ? $telephone : '—') . "\n\n"
        . str_repeat('─', 46) . "\n\n"
        . $message . "\n\n"
        . str_repeat('─', 46) . "\n"
@@ -110,7 +105,7 @@ $entetes = implode("\r\n", [
 
 $envoye = @mail(
     DESTINATAIRE,
-    objetEncode('[Site] ' . $objet . ' — ' . $nom),
+    objetEncode('[Site] Demande de contact — ' . $nom),
     $corps,
     $entetes,
     '-f' . EXPEDITEUR
